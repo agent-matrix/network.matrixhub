@@ -89,7 +89,7 @@ async function check() {
       await page.reload();
       await page.locator('img[alt="Profile"]').waitFor({ state: 'attached' });
       async function navigate(label) {
-        if (width < 768) await page.locator('button').filter({ has: page.locator('.fa-bars') }).click();
+        if (width < 768) await page.getByRole('button', { name: 'Toggle navigation' }).click();
         else if (label === 'Profile') await page.locator('img[alt="Profile"]').click();
         await page.getByRole('button', { name: label, exact: true }).click();
       }
