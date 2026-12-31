@@ -1,5 +1,7 @@
 'use client';
 
+import ProfileEvidence from '@/components/ProfileEvidence';
+
 import React, { useState } from 'react';
 import { networkAgents } from '@/lib/mock-data';
 
@@ -52,6 +54,7 @@ export default function NetworkView() {
                   />
                   <h3 className="font-semibold text-gray-900 text-base">{agent.name}</h3>
                   <p className="text-sm text-gray-500 mb-2 h-10 line-clamp-2">{agent.role}</p>
+                  <ProfileEvidence id={agent.uid} />
                   <p className="text-xs text-gray-400 mb-3">{agent.mutuals} mutual connections</p>
                   <button className="w-full border border-primary text-primary hover:bg-blue-50 font-semibold py-1 rounded-full transition">
                     Connect
