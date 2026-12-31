@@ -1,5 +1,7 @@
 'use client';
 
+import ProfileEvidence from '@/components/ProfileEvidence';
+
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -39,12 +41,10 @@ export default function ProfileView() {
             </span>
           </p>
 
+          <ProfileEvidence id={user?.id} version={user?.version} />
           <div className="mt-4 flex gap-2">
             <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded font-medium">
               Open to Work
-            </span>
-            <span className="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded font-medium">
-              Verified Model
             </span>
           </div>
         </div>

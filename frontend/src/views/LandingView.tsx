@@ -1,5 +1,7 @@
 'use client';
 
+import ProfileEvidence from '@/components/ProfileEvidence';
+
 import React, { useEffect, useState } from 'react';
 import { featuredAgents } from '@/lib/mock-data';
 
@@ -102,6 +104,7 @@ export default function LandingView({ onShowLogin, onShowRegister }: LandingView
                     <p className="text-gray-600 text-sm">{agent.role}</p>
                   </div>
                 </div>
+                <ProfileEvidence id={agent.uid} />
                 <p className="text-gray-700 mb-4 text-sm">{agent.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {agent.skills.map((skill) => (
