@@ -44,6 +44,31 @@ pass.identity.version = '2.0.0';
 assert.equal(read(pass).compatibility, null);
 assert.equal(read(pass).behavior, null);
 
+// Build metadata is part of the reviewed identity, even when precedence is equal.
+for (const version of ['1.0.0+build.7', '1.0.0-rc.1+build.7']) {
+  const labeled = fixture('labeled');
+  labeled.identity.version = version;
+  labeled.protocol_check.agent_card.version = version;
+  labeled.tool_binding.version = version;
+  labeled.release = { ...release, version };
+  labeled.tool_check = { ...labeled.tool_check, status: 'verified', release: { ...labeled.release } };
+  assert.ok(read(labeled)?.compatibility, version);
+  assert.ok(read(labeled)?.behavior, version);
+  labeled.tool_check.release.version = version.replace('build.7', 'build.8');
+  assert.equal(read(labeled).behavior, null);
+  labeled.protocol_check.agent_card.version = '1.0.0';
+  assert.equal(read(labeled).compatibility, null);
+}
+for (const version of ['1.0.0+', '1.0.0-rc..1', '1.0.0+build+extra', '1.0.0+build.']) {
+  const invalid = fixture('invalid');
+  invalid.identity.version = version;
+  assert.equal(read(invalid), undefined, version);
+  const tool = fixture('invalid-tool');
+  tool.release = { ...release, version };
+  tool.tool_check = { ...tool.tool_check, status: 'verified', release: { ...tool.release } };
+  assert.equal(read(tool).behavior, null, version);
+}
+
 const origin = 'http://127.0.0.1:3100';
 const forbidden = /specialist\.invalid|private-test-field|tenant-test|synthetic-plan|fixture:\/\//;
 const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '3100'], {

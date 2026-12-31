@@ -17,7 +17,8 @@ type Source = {
 export type PublicProfile = Identity & { compatibility: Stamp | null; behavior: Stamp | null };
 
 const slug = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$/;
-const versionPattern = /^\d+(?:\.\d+){1,3}(?:[-+][\w.-]+)?$/;
+// Keep the supported numeric forms and allow both prerelease and build identifiers.
+const versionPattern = /^\d+(?:\.\d+){1,3}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?(?:\+[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/;
 
 export function current(value: Stamp | null, now: number): value is Stamp {
   return !!value && Date.parse(value.validated_at) <= now && now < Date.parse(value.expires_at);
@@ -33,7 +34,8 @@ function stamp(value: Stamp, now: number): Stamp | null {
 }
 
 function matches(a: Release, b: Release) {
-  return !!a && !!b && [a.publisher, a.product_id, a.version, a.transport].every(s => typeof s === 'string' && slug.test(s))
+  return !!a && !!b && [a.publisher, a.product_id, a.transport].every(s => typeof s === 'string' && slug.test(s))
+    && typeof a.version === 'string' && a.version.length <= 96 && versionPattern.test(a.version)
     && /^sha256:[a-f0-9]{64}$/.test(a.artifact_digest)
     && a.artifact_digest === b.artifact_digest && a.publisher === b.publisher
     && a.product_id === b.product_id && a.version === b.version && a.transport === b.transport;
