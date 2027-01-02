@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add independent public protocol and tool evidence to agent views and remove the fixed model badge.
+
 - Standardized repository governance files (SECURITY.md, CONTRIBUTING.md,
   CODE_OF_CONDUCT.md, CODEOWNERS, .editorconfig, .gitattributes) as part of
   the Agent-Matrix alive-system synchronization.

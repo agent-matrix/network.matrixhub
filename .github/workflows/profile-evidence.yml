@@ -1,0 +1,44 @@
+name: Check public profile evidence
+on:
+  pull_request:
+    branches: [ultimate]
+    paths:
+      - 'frontend/src/lib/profile-evidence.ts'
+      - 'frontend/src/app/profile-evidence/route.ts'
+      - 'frontend/src/components/ProfileEvidence.tsx'
+      - 'frontend/src/views/ProfileView.tsx'
+      - 'frontend/src/views/NetworkView.tsx'
+      - 'frontend/src/views/LandingView.tsx'
+      - 'frontend/tests/profile-evidence.cjs'
+      - '.github/workflows/profile-evidence.yml'
+      - 'docs/profile-evidence.md'
+      - 'CHANGELOG.md'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: agent-matrix/a2a-validator
+          ref: 4d6f4a1d3117a0596f43fc50afe073e3df80e979
+          path: .fixture/validator
+          sparse-checkout: tests/fixtures
+          persist-credentials: false
+      - name: Run isolated checks
+        run: |
+          cd frontend
+          export NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_PROFILE_EVIDENCE=1 CHROME_BIN="$(command -v google-chrome)"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          ./node_modules/.bin/tsc --skipLibCheck --target es2022 --module commonjs --outDir .review src/lib/profile-evidence.ts
+          npm install --prefix .review --ignore-scripts --no-fund --no-audit playwright-core@1.53.2
+          node tests/profile-evidence.cjs

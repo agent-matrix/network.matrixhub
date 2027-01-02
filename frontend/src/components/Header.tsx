@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
+import { Menu } from 'lucide-react';
 
 interface HeaderProps {
   currentView: string;
@@ -149,10 +150,12 @@ export default function Header({ currentView, onNavigate, onShowLogin, onShowReg
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-600 text-xl"
+            className="md:hidden text-gray-600 text-xl inline-flex h-11 w-11 items-center justify-center"
+            aria-label="Toggle navigation"
+            aria-expanded={showMobileMenu}
             onClick={() => setShowMobileMenu(!showMobileMenu)}
           >
-            <i className="fas fa-bars"></i>
+            <Menu aria-hidden="true" size={20} />
           </button>
         </div>
       </nav>
